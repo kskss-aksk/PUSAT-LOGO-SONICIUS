@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --cyan:    #00f5ff;
+  --magenta: #ff00c8;
+  --yellow:  #ffe600;
+  --dark:    #020408;
+  --mid:     #0a0f1a;
+  --panel:   #0d1525;
+  --border:  rgba(0,245,255,0.15);
+  --glow-cyan:    0 0 20px #00f5ff88, 0 0 60px #00f5ff33;
+  --glow-magenta: 0 0 20px #ff00c888, 0 0 60px #ff00c833;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--dark);
+  font-family: 'Rajdhani', sans-serif;
+  color: #c8d8e8;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── SCANLINE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2px,
+    rgba(0,245,255,0.013) 2px, rgba(0,245,255,0.013) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── GRID BG ── */
+.grid-bg {
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+}
+.grid-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,   rgba(0,245,255,0.08)  0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,0,200,0.06) 0%, transparent 70%);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 40px;
+  background: rgba(2,4,8,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+.nav-brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.05rem; font-weight: 900;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 4px;
+}
+.nav-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: rgba(0,245,255,0.35);
+  letter-spacing: 2px;
+}
+.nav-left { display: flex; align-items: center; gap: 20px; }
+.nav-sep  { width: 1px; height: 20px; background: var(--border); }
+.back-btn {
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(0,245,255,0.6);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.back-btn:hover { color: var(--cyan); }
+
+/* ── CORNER DECO ── */
+.corner {
+  position: fixed;
+  width: 60px; height: 60px;
+  z-index: 2; pointer-events: none;
+}
+.corner::before, .corner::after {
+  content: '';
+  position: absolute;
+  background: var(--cyan);
+  opacity: 0.45;
+}
+.corner::before { width: 100%; height: 1px; top: 0; left: 0; }
+.corner::after  { width: 1px; height: 100%; top: 0; left: 0; }
+.corner.tl { top: 20px; left: 20px; }
+.corner.tr { top: 20px; right: 20px; transform: scaleX(-1); }
+.corner.bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+.corner.br { bottom: 20px; right: 20px; transform: scale(-1); }
+
+/* ── SHARED ANIMATIONS ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,245,255,0.2); }
+  50%      { box-shadow: 0 0 0 12px rgba(0,245,255,0); }
+}
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

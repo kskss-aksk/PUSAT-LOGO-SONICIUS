@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALL LOGO — SONICIUS</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/gallery.css"/>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav>
+    <div class="nav-left">
+      <a href="dashboard.html" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5M11 6l-6 6 6 6"/>
+        </svg>
+        BACK
+      </a>
+      <div class="nav-sep"></div>
+      <div class="nav-brand">SONICIUS</div>
+    </div>
+    <div class="nav-count" id="navCount">MEMUAT...</div>
+  </nav>
+
+  <div class="page-header">
+    <div class="header-label">// KOLEKSI LENGKAP //</div>
+    <div class="header-title">ALL <span>LOGO</span></div>
+  </div>
+
+  <div class="gallery-section">
+    <div class="gallery-grid" id="grid"></div>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+      </div>
+      <div class="empty-title">FOLDER KOSONG</div>
+      <div class="empty-sub">
+        Taruh file logo di folder<br>
+        <code>logo-sonicius/</code><br><br>
+        Format: <code>PNG · JPG · SVG · WEBP</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+      <div class="lightbox-name" id="lightboxName"></div>
+      <a class="lightbox-dl" id="lightboxDl" href="#" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        UNDUH LOGO
+      </a>
+    </div>
+  </div>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>
